@@ -219,7 +219,8 @@ label {
 	   These names stay so snippets and content need no change. */
 	--er-fs-xs:   var(--wp--preset--font-size--small);      /* meta, page-links, filter tabs, see-all (= small; x-small 12 px is editor-only) */
 	--er-fs-sm:   var(--wp--preset--font-size--small);      /* tag cloud, small UI, breadcrumbs */
-	--er-fs-body: 1rem;                                     /* ALL body + ALL static quote text, summaries (= Default) */
+	--er-fs-body: 1rem;                                     /* ALL body, summaries (= Default) */
+	--er-fs-quote: calc((var(--er-fs-body) + var(--wp--preset--font-size--medium)) / 2); /* [Q1] [Q2] quote text: halfway between body and medium */
 	--er-fs-cite: var(--wp--preset--font-size--small);      /* cite */
 	--er-fs-md:   var(--wp--preset--font-size--medium);     /* figcaptions, card titles */
 	--er-fs-lg:   var(--wp--preset--font-size--large);      /* stat values on phones, a11y panel title */
@@ -533,7 +534,7 @@ body.dark-mode option {
    ============================================================ */
 
 .wp-block-quote {position: relative; width: 85%; max-width: fit-content; margin: 35px auto 70px; padding: 0 25px; border-inline-start: 3px solid var(--color-5) !important; border-right: 3px solid var(--color-5) !important; border-radius: 10px; font-size: var(--wp--preset--font-size--large); font-weight: 500;}
-.wp-block-quote p, .wp-block-quote ul, .wp-block-quote li {text-align: justify; hyphens: manual; font-family: var(--er-ff-quote); font-style: italic; color: var(--er-green); line-height: var(--er-lh-loose); font-size: var(--er-fs-body);}
+.wp-block-quote p, .wp-block-quote ul, .wp-block-quote li {text-align: justify; hyphens: manual; font-family: var(--er-ff-quote); font-style: italic; color: var(--er-green); line-height: var(--er-lh-loose); font-size: var(--er-fs-quote);}
 .wp-block-quote cite {position: absolute; top: calc(100% - 1.25em); right: 30px; font-family: var(--er-ff-cite); font-size: var(--er-fs-cite); font-style: normal; color: var(--color-9);}
 :root :where(.is-layout-flow) > :last-child.wp-block-quote {margin-block-end: 25px;}
 body.dark-mode .wp-block-quote {border-inline-start: 3px solid var(--color-3) !important; border-right: 3px solid var(--color-3) !important;}
