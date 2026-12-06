@@ -149,8 +149,8 @@ label {
     5. EDITORIAL LISTS  single source of truth (beats Part A's list reset + phantom rule)
     6. TABLES           tables — full system (govern once; opt out per-table with a class)
     7. FORMS            border colour, focus ring, dark mode on Part A's form base
-    8. QUOTE            green Georgia box (lifted from My Quotes #23; was quote-page-only)
-    9. PULLQUOTE        green Georgia (overrides theme.json's forced border/padding)
+    8. QUOTE            green Georgia box — quote types [Q1]–[Q4] (map: My Quotes snippet)
+    9. PULLQUOTE        green Georgia card — quote types [Q5] [Q6] (map: My Quotes snippet)
     10. HEADER          bar inner row, nav (desktop + mobile overlay), submenus, search
     11. HERO            structure, fluid hero box + inner
     12. SIDEBAR         sticky 25% sidebar column
@@ -384,21 +384,21 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
    ============================================================ */
 
 /* indent — top level of an editorial list */
-:is(.wp-block-post-content, .wp-block-quote, .quote-text) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) {padding-inline-start: var(--er-list-indent);}
+:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) {padding-inline-start: var(--er-list-indent);}
 /* nested levels: each sub-list's bullet starts exactly where its parent item's text starts
    (1.05em = the width an outside bullet takes up left of the text, so it scales with the font). */
-:is(.wp-block-post-content, .wp-block-quote, .quote-text) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) :is(ul, ol) {padding-inline-start: 1.05em;}
+:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) :is(ul, ol) {padding-inline-start: 1.05em;}
 
 /* item rhythm — gap below each item */
-:is(.wp-block-post-content, .wp-block-quote, .quote-text) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) > li {margin-block: 0 var(--er-list-gap);}
+:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) > li {margin-block: 0 var(--er-list-gap);}
 
 /* nested list opening under its parent item gets the same gap above */
-:is(.wp-block-post-content, .wp-block-quote, .quote-text) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) li :is(ul, ol) {margin-block-start: var(--er-list-gap);}
+:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) li :is(ul, ol) {margin-block-start: var(--er-list-gap);}
 
 /* paragraph → list gap: tighten space above a content list following a paragraph.
    Scoped to editorial roots (UI lists never matched); only the list's top margin
    changes — item rhythm and global block gap untouched. */
-:is(.wp-block-post-content, .wp-block-quote, .quote-text) p + :is(ul, ol):not(.wp-block-navigation) {
+:is(.wp-block-post-content, .wp-block-quote) p + :is(ul, ol):not(.wp-block-navigation) {
 	margin-block-start: var(--er-para-list-gap);
 }
 
@@ -519,33 +519,33 @@ body.dark-mode option {
 }
 
 /* ============================================================
-   8. QUOTE  (green Georgia box)
+   8. QUOTE  (green Georgia box)  ·  [Q1] [Q2] [Q3] [Q4]
+   Base look of every core/quote block:
+     [Q1] external quote typed in content — this section only
+     [Q2] [quote_text], [Q3] [Q4] [quotes_slider] — this base, plus
+          their own rules in the My Quotes snippet (STYLES)
    The only core/quote styling (theme.json has none); the last-child rule
    below also reads the core flow layout (:root :where(.is-layout-flow)).
-   ------------------------------------------------------------
-   Base core/quote appearance. Was trapped in the My Quotes PHP
-   snippet's <style> behind q_should_load_assets(), so plain quotes
-   on non-quote pages rendered unstyled. Lifted here so every
-   core/quote matches My Quotes site-wide. Token-based. font-size on the
-   blockquote sizes the em-based margins in the My Quotes snippet.
+   font-size on the blockquote sizes the em-based margins in the My Quotes snippet.
    ------------------------------------------------------------
    BOUNDARY: this file = GENERIC quotes/pullquotes (anybody's, any page).
-   MY QUOTES feature (slider, [quote_text], .single-my-quotes) -> My Quotes PHP snippet.
+   [Q2]–[Q5] additions -> My Quotes snippet. Type map: top of that snippet.
    ============================================================ */
 
 .wp-block-quote {position: relative; width: 85%; max-width: fit-content; margin: 35px auto 70px; padding: 0 25px; border-inline-start: 3px solid var(--color-5) !important; border-right: 3px solid var(--color-5) !important; border-radius: 10px; font-size: var(--wp--preset--font-size--large); font-weight: 500;}
-.wp-block-quote p, .wp-block-quote ul, .wp-block-quote li {text-align: justify; hyphens: manual; font-family: var(--er-ff-quote); font-style: italic; color: var(--er-green); line-height: var(--er-lh-loose);}
-.wp-block-quote p, .wp-block-quote ul, .wp-block-quote li {font-size: var(--er-fs-body);}
+.wp-block-quote p, .wp-block-quote ul, .wp-block-quote li {text-align: justify; hyphens: manual; font-family: var(--er-ff-quote); font-style: italic; color: var(--er-green); line-height: var(--er-lh-loose); font-size: var(--er-fs-body);}
 .wp-block-quote cite {position: absolute; top: calc(100% - 1.25em); right: 30px; font-family: var(--er-ff-cite); font-size: var(--er-fs-cite); font-style: normal; color: var(--color-9);}
 :root :where(.is-layout-flow) > :last-child.wp-block-quote {margin-block-end: 25px;}
 body.dark-mode .wp-block-quote {border-inline-start: 3px solid var(--color-3) !important; border-right: 3px solid var(--color-3) !important;}
 
 /* ============================================================
-   9. PULLQUOTE  (green Georgia)
-   Styles core/pullquote. The full card (background, border, radius,
-   padding) lives on figure.wp-block-pullquote itself, so every
-   pullquote — generated, manual, bulleted, light + dark — renders
-   identically from this one place.
+   9. PULLQUOTE  (green Georgia)  ·  [Q5] [Q6]
+   Styles core/pullquote:
+     [Q5] single quote page — generated by the My Quotes snippet
+     [Q6] pullquote typed in content
+   The full card (background, border, radius, padding) lives on
+   figure.wp-block-pullquote itself, so every pullquote — generated,
+   manual, bulleted, light + dark — renders identically from this one place.
    ============================================================ */
 
 /* Pullquote frame (all pullquotes: generated, manual, bulleted; light + dark) — single source of truth on the figure. */
