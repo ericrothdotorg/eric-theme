@@ -84,7 +84,7 @@
 			]
 		},
 		"spacing": {
-			"defaultSpacingSizes": true,
+			"defaultSpacingSizes": false,
 			"spacingSizes": [
 				{
 					"name": "0",
@@ -103,7 +103,7 @@
 				},
 				{
 					"name": "3",
-					"size": "1.1rem",
+					"size": "1rem",
 					"slug": "40"
 				},
 				{
