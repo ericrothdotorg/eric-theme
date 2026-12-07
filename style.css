@@ -387,9 +387,9 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 	margin-block-start: var(--er-para-list-gap);
 }
 
-/* paragraph rhythm: lower the flow gap (--wp--preset--spacing--medium is what
-   :root :where(.is-layout-flow) > * reads, = ~32px). */
-/* Redefines --wp--preset--spacing--medium, which the core flow rule (:root :where(.is-layout-flow) > *) reads, to tighten the ~32px paragraph gap. */
+/* paragraph rhythm: inside every flow container (all content) "medium" = --er-para-gap (1.3rem) instead of 24-32px.
+   It sets the gap between blocks (the core flow rule reads medium) AND every other medium spacing inside content
+   (padding, column / group gaps, blocks set to Medium in the editor). Outside content medium keeps its theme.json value. */
 .is-layout-flow {
 	--wp--preset--spacing--medium: var(--er-para-gap);
 }
