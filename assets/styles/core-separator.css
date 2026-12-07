@@ -8,7 +8,7 @@
 
 .wp-block-separator.is-style-dots::before {
 	font-family: sans-serif;
-	font-size: var(--wp--preset--font-size--x-large);
+	font-size: var(--er-fs-xl);
 	letter-spacing: 10px;
 	padding-left: 10px;
 }
