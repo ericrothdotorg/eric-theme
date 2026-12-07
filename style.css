@@ -87,7 +87,7 @@ textarea {
 	border-radius: 5px;
 	border: solid 1px color-mix(in srgb, var(--color-8) 100%, var(--color-3) 20%);
 	padding: .5em 1em;
-	font-size: var(--wp--preset--font-size--small);
+	font-size: var(--er-fs-sm);
 	background-color: #fff;
 	box-shadow: 
 		0 1px 2px rgba(0, 0, 0, 0.02),
@@ -212,20 +212,19 @@ label {
     --er-table-pad-compact: 0.1em;    /* table-compact opt-in */
     --er-table-pad-roomy:   0.5em;    /* table-roomy opt-in */
 
-	/* ---- TYPE SCALE — aliases of the theme.json font-size presets ----
-	   The scale itself lives in theme.json (settings.typography.fontSizes):
-	   x-small 12 | small 14 | default 16 | medium 18-20 | large 20-24 |
-	   x-large 24-28 | xx-large 28-32 | xxx-large 32-40 px (phone-wide).
-	   These names stay so snippets and content need no change. */
-	--er-fs-xs:   var(--wp--preset--font-size--small);      /* meta, page-links, filter tabs, see-all (= small; x-small 12 px is editor-only) */
-	--er-fs-sm:   var(--wp--preset--font-size--small);      /* tag cloud, small UI, breadcrumbs */
-	--er-fs-body: 1rem;                                     /* ALL body, summaries (= Default) */
-	--er-fs-quote: calc((var(--er-fs-body) + var(--wp--preset--font-size--medium)) / 2); /* [Q1] [Q2] quote text: halfway between body and medium */
-	--er-fs-cite: var(--wp--preset--font-size--small);      /* cite */
-	--er-fs-md:   var(--wp--preset--font-size--medium);     /* figcaptions, card titles */
-	--er-fs-lg:   var(--wp--preset--font-size--large);      /* stat values on phones, a11y panel title */
-	--er-fs-xl:   var(--wp--preset--font-size--x-large);    /* site title, stat values, section display */
-	--er-fs-xxl:  var(--wp--preset--font-size--xx-large);   /* large display numbers */
+	/* ---- TYPE SCALE — one alias per step of the theme.json scale (settings.typography.fontSizes) ----
+	   The sizes live only in theme.json; all CSS (style.css, snippets, theme assets) uses these aliases,
+	   theme.json itself uses its presets. Body has no preset: it is the default size (1rem, "Default" in the editor).
+	   Deliberate exceptions, off the scale: --er-fs-quote (below) and the front-page cover (title + words, Frontpage Stuff). */
+	--er-fs-xs:    var(--wp--preset--font-size--x-small);    /* 12 px */
+	--er-fs-sm:    var(--wp--preset--font-size--small);      /* 14 px */
+	--er-fs-body:  1rem;                                     /* 16 px */
+	--er-fs-md:    var(--wp--preset--font-size--medium);     /* 18-20 px */
+	--er-fs-lg:    var(--wp--preset--font-size--large);      /* 20-24 px */
+	--er-fs-xl:    var(--wp--preset--font-size--x-large);    /* 24-28 px */
+	--er-fs-xxl:   var(--wp--preset--font-size--xx-large);   /* 28-32 px */
+	--er-fs-xxxl:  var(--wp--preset--font-size--xxx-large);  /* 32-40 px */
+	--er-fs-quote: calc((var(--er-fs-body) + var(--er-fs-md)) / 2); /* [Q1] [Q2] quote text, 17-18 px. Deliberate exception: halfway between body and md */
 
 	/* ---- Line height ---- */
 	--er-lh-tight: 1.3;    /* headings, card/widget titles */
@@ -312,7 +311,7 @@ code {background: none !important; border: none; padding: 0;}
         Unified caption styling: Standard images + video embeds (YouTube / Vimeo) ---- */
 .wp-block-image figcaption.wp-element-caption,
 figure.wp-block-embed figcaption.wp-element-caption {
-	font-size: var(--er-fs-xs);
+	font-size: var(--er-fs-sm);
 	color: var(--color-3);
 }
 body.dark-mode .wp-block-image figcaption.wp-element-caption,
@@ -349,7 +348,7 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 
 /* ---- Page links (paginated posts) ---- */
 .page-links {padding-bottom: 50px;}
-.page-links a, .page-links .current, .page-links .post-pages-label {border: none; font-size: var(--er-fs-xs);}
+.page-links a, .page-links .current, .page-links .post-pages-label {border: none; font-size: var(--er-fs-sm);}
 .page-links a:hover {box-shadow: 0 0 0 1px var(--color-1);}
 .page-links a:focus {outline: var(--a11y-focus-width) solid var(--a11y-focus-color); outline-offset: var(--a11y-focus-offset);}
 .page-links a:focus:not(:focus-visible) {outline: none;}
@@ -533,9 +532,9 @@ body.dark-mode option {
    [Q2]–[Q5] additions -> My Quotes snippet. Type map: top of that snippet.
    ============================================================ */
 
-.wp-block-quote {position: relative; width: 85%; max-width: fit-content; margin: 35px auto 70px; padding: 0 25px; border-inline-start: 3px solid var(--color-5) !important; border-right: 3px solid var(--color-5) !important; border-radius: 10px; font-size: var(--wp--preset--font-size--large); font-weight: 500;}
+.wp-block-quote {position: relative; width: 85%; max-width: fit-content; margin: 35px auto 70px; padding: 0 25px; border-inline-start: 3px solid var(--color-5) !important; border-right: 3px solid var(--color-5) !important; border-radius: 10px; font-size: var(--er-fs-lg); font-weight: 500;}
 .wp-block-quote p, .wp-block-quote ul, .wp-block-quote li {text-align: justify; hyphens: manual; font-family: var(--er-ff-quote); font-style: italic; color: var(--er-green); line-height: var(--er-lh-loose); font-size: var(--er-fs-quote);}
-.wp-block-quote cite {position: absolute; top: calc(100% - 1.25em); right: 30px; font-family: var(--er-ff-cite); font-size: var(--er-fs-cite); font-style: normal; color: var(--color-9);}
+.wp-block-quote cite {position: absolute; top: calc(100% - 1.25em); right: 30px; font-family: var(--er-ff-cite); font-size: var(--er-fs-sm); font-style: normal; color: var(--color-9);}
 :root :where(.is-layout-flow) > :last-child.wp-block-quote {margin-block-end: 25px;}
 body.dark-mode .wp-block-quote {border-inline-start: 3px solid var(--color-3) !important; border-right: 3px solid var(--color-3) !important;}
 
@@ -555,8 +554,8 @@ body.dark-mode figure.wp-block-pullquote {background: var(--color-10); border: 1
 .wp-block-pullquote blockquote {border-inline-start: none !important; padding-bottom: 1em;}
 .wp-block-pullquote blockquote p, .wp-block-pullquote blockquote ul, .wp-block-pullquote blockquote li {margin-left: 25px; text-align: left; hyphens: manual; font-family: var(--er-ff-quote); font-style: italic; color: var(--er-green); line-height: var(--er-lh-loose);}
 .wp-block-pullquote blockquote ul, .wp-block-pullquote blockquote li {margin-left: 0;} /* lists: no extra left margin, bullets already indent */
-.wp-block-pullquote blockquote p, .wp-block-pullquote blockquote ul, .wp-block-pullquote blockquote li {font-size: var(--wp--preset--font-size--large);} /* core/pullquote size = large, pinned here on purpose */
-.wp-block-pullquote blockquote cite {display: block; text-align: right; margin-top: 0.75em; margin-right: 25px; font-family: var(--er-ff-cite); font-size: var(--er-fs-cite); font-style: normal;}
+.wp-block-pullquote blockquote p, .wp-block-pullquote blockquote ul, .wp-block-pullquote blockquote li {font-size: var(--er-fs-lg);} /* core/pullquote size = large, pinned here on purpose */
+.wp-block-pullquote blockquote cite {display: block; text-align: right; margin-top: 0.75em; margin-right: 25px; font-family: var(--er-ff-cite); font-size: var(--er-fs-body); font-style: normal;}
 
 /* ============================================================
    10. HEADER  (non-critical layout)
@@ -676,7 +675,7 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 /* Mobile menu links */
 .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation-item__content {
 	width: 100%;
-	font-size: var(--wp--preset--font-size--medium);
+	font-size: var(--er-fs-md);
 	padding: 15px 60px 15px 15px;
 	border-radius: 5px;
 }
@@ -1006,7 +1005,7 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 /* ---- Hero text over the dimmed image (black box) ---- */
 .er-hero-section.has-background-dim .page-title,
 .er-hero-section.has-background-dim .page-description { color: var(--color-8); }
-.er-hero-section .page-title {font-size: var(--wp--preset--font-size--x-large); line-height: 1.1;}
+.er-hero-section .page-title {font-size: var(--er-fs-xl); line-height: 1.1;}
 
 /* NOTE: ".has-background-dim" is WordPress's cover-block class, reused here only
    as a "hero has an image" flag — NOT an overlay over the image. The sole dim in
