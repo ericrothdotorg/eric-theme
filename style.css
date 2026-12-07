@@ -145,7 +145,7 @@ label {
     1. TOKENS           palette, a11y vars, list dials, shared row width
     2. DARK CANVAS      body-level dark-mode base
     3. BASE             links, external-link glyph, html / body, code, figcaptions, generic dark misc
-    4. LAYOUT           clearfix, columns, flexbox, page-links, show / hide helpers
+    4. LAYOUT           flexbox, page-links, show / hide helpers
     5. EDITORIAL LISTS  single source of truth (beats Part A's list reset + phantom rule)
     6. TABLES           tables — full system (govern once; opt out per-table with a class)
     7. FORMS            border colour, focus ring, dark mode on Part A's form base
@@ -166,17 +166,19 @@ label {
    1. TOKENS
    ============================================================ */
 
-/* ---- Brand palette (each colour carries a light meaning and, where noted, a dark one) ---- */
+/* ---- Brand palette (each colour carries a light meaning and, where noted, a dark one) ----
+   Colours with a theme.json palette entry point to it (the hex in the comment is that value);
+   the dark-mode colours 6, 10, 11 and 12 have no palette entry and are set here. */
 :root {
-	--color-1:  #1e73be; /* Link on light BG, Button, Focus Outline, Border Accent - 4.5:1 on --color-7 */
-	--color-2:  #c53030; /* Hover for Link on light BG + Button, Active Filter Tab, Scroll Bar, Error Text - 4.5:1 on --color-7 */
-	--color-3:  #3a4f66; /* LIGHT Mode Body Text, DARK Mode Element Border I */
-	--color-4:  #192a3d; /* LIGHT Mode Headings, DARK Mode Element Border II */
-	--color-5:  #e1e8ed; /* LIGHT Mode Separator & Border, DARK Mode Body Text */
+	--color-1:  var(--wp--preset--color--primary); /* #1e73be Link on light BG, Button, Focus Outline, Border Accent - 4.5:1 on --color-7 */
+	--color-2:  var(--wp--preset--color--primary-alt); /* #c53030 Hover for Link on light BG + Button, Active Filter Tab, Scroll Bar, Error Text - 4.5:1 on --color-7 */
+	--color-3:  var(--wp--preset--color--main); /* #3a4f66 LIGHT Mode Body Text, DARK Mode Element Border I */
+	--color-4:  var(--wp--preset--color--heading); /* #192a3d LIGHT Mode Headings, DARK Mode Element Border II */
+	--color-5:  var(--wp--preset--color--border-light); /* #e1e8ed LIGHT Mode Separator & Border, DARK Mode Body Text */
 	--color-6:  #070c12; /* DARK Mode Background & Element Hover */
-	--color-7:  #fafbfc; /* LIGHT Mode Background & Element Hover, DARK Mode Heading */
-	--color-8:  #ffffff; /* LIGHT Mode Element Background, Button Text, Form Field */
-	--color-9:  #8da6b9; /* Design Block Border, Eric Slider Arrow & Active Dot, Tag & Dropdown Separator */
+	--color-7:  var(--wp--preset--color--base); /* #fafbfc LIGHT Mode Background & Element Hover, DARK Mode Heading */
+	--color-8:  var(--wp--preset--color--tertiary); /* #ffffff LIGHT Mode Element Background, Button Text, Form Field */
+	--color-9:  var(--wp--preset--color--secondary); /* #8da6b9 Design Block Border, Eric Slider Arrow & Active Dot, Tag & Dropdown Separator */
 	--color-10: #0e1825; /* DARK Mode Element-, Box- and Card Background */
 	--color-11: #2283d8; /* Link on dark BG (Dark Mode, Footer, Cookie Notice, Hero, Header) - 4.5:1 on --color-10 */
 	--color-12: #d65656; /* Hover for Link on dark BG (same contexts as --color-11) - 4.5:1 on --color-10 */
@@ -326,25 +328,9 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
    4. LAYOUT
    ============================================================ */
 
-/* ---- Clearfix ---- */
-.row::after {content: ""; display: table; clear: both;}
-
-/* ---- Columns ---- */
-.two-columns, .four-columns { float: left; }
-.two-columns { width: 49%; }
-.two-columns:nth-child(odd) { margin-right: 1%; }
-.two-columns:nth-child(even) { margin-left: 1%; }
-@media (max-width: 768px) {
-	.two-columns:nth-of-type(2),
-	.four-columns:nth-of-type(n+3) {margin-top: 25px;}
-	.two-columns {width: 100%;}
-	.four-columns {width: 49%;}
-}
-
 /* ---- Flexbox ---- */
 .flex-container {display: flex; align-items: center; flex-flow: row wrap;}
 .flex-container.left-align {justify-content: flex-start;}
-.flex-container.center-align {justify-content: center;}
 
 /* ---- Page links (paginated posts) ---- */
 .page-links {padding-bottom: 50px;}
@@ -357,7 +343,6 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 
 /* ---- Manual show/hide helpers ---- */
 @media (max-width: 768px) {.hide-on-small {display: none;}}
-@media (min-width: 768px) {.hide-on-big {display: none;}}
 .flex-item-country-icons {flex: 0 0 60px;} /* Used for Photo Album */
 
 /* ============================================================
