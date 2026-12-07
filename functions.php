@@ -91,14 +91,14 @@ function er_theme_enable_page_excerpts() {
 add_action( 'init', 'er_theme_enable_page_excerpts' );
 
 /**
- * 6. "Sidebar" template-part area (used by parts/sidebar.html).
+ * 6. "Sidebar" template-part area (parts/sidebar.html, placed by templates/single.html).
  */
 function er_theme_template_part_areas( array $areas ) {
 	$areas[] = array(
 		'area'        => 'sidebar',
 		'area_tag'    => 'section',
 		'label'       => __( 'Sidebar', 'eric' ),
-		'description' => __( 'The Sidebar template defines a page area that can be found on the Page (With Sidebar) template.', 'eric' ),
+		'description' => __( 'The Sidebar template part defines the sidebar area of the Single template.', 'eric' ),
 		'icon'        => 'sidebar',
 	);
 	return $areas;
