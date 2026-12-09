@@ -84,7 +84,7 @@ input:not([type="submit"]):not([type="radio"]),
 select,
 textarea {
 	color: var(--color-3);
-	border-radius: 5px;
+	border-radius: var(--er-radius-sm);
 	border: solid 1px color-mix(in srgb, var(--color-8) 100%, var(--color-3) 20%);
 	padding: .5em 1em;
 	font-size: var(--er-fs-sm);
@@ -188,7 +188,7 @@ label {
 	--er-green:  #1a7c4b;
 	--er-purple: #8c4dcb;
 
-	/* Header bar height: 120px, 90px up to 1050px (section 10). One value for the bar, its submenus,
+	/* Header bar height: 120px, 90px up to 1079px (section 10). One value for the bar, its submenus,
 	   the hero's top clearance (section 11), anchor offsets (section 3) and the sticky sidebar (section 12). */
 	--er-header-h: 120px;
 
@@ -238,6 +238,10 @@ label {
 	/* ---- Label style (uppercase micro-label: meta, filter tabs) ---- */
 	--er-ls-label: 0.02em;
 
+	/* ---- Small corners: buttons, form fields, menus, code boxes, chips … The value lives in theme.json
+	   (settings.custom.radius.small, also used there for the button); CSS uses this alias. ---- */
+	--er-radius-sm: var(--wp--custom--radius--small); /* 5px */
+
 	/* ---- Card look: every card and box (highlight boxes, image cards, Display Posts cards, stat tiles,
 	   quote slides, the accessibility panel …) takes its background, border and corners from here.
 	   Dark mode: section 2. ---- */
@@ -250,7 +254,7 @@ label {
 	   Used by header inner row, footer column row, footer breadcrumbs. */
 	--er-wide-row: min(var(--wp--style--global--wide-size), calc(100% - 2 * var(--wp--style--root--padding-right, var(--wp--preset--spacing--medium))));
 }
-@media (max-width: 1050px) {:root {--er-header-h: 90px;}}
+@media (max-width: 1079px) {:root {--er-header-h: 90px;}}
 
 /* ============================================================
    2. DARK CANVAS  (driven by body.dark-mode; toggle JS in the "Eric Companion PHP" snippet)
@@ -291,7 +295,7 @@ body .has-luminous-vivid-orange-color {color: var(--er-orange) !important;}
 /* Same for "Brand" (primary, = --color-1): the link blue, lighter in dark contexts (core's #1e73be is ~4:1 there). */
 body .has-primary-color {color: var(--er-link) !important;}
 
-a:where(:link, :visited) {font-weight: bold; color: var(--er-link);}
+a:where(:link, :visited) {font-weight: var(--er-fw-bold); color: var(--er-link);}
 a:where(:link:hover, :visited:hover) {color: var(--er-link-hover);}
 /* Focus ring: the keyboard ring of everything on the site that can be focused (links, buttons, fields,
    summaries …), set here only. Width, colour, offset: --a11y-focus-* (section 1; the Accessibility
@@ -349,7 +353,7 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 .post-pages-label {text-transform: uppercase;}
 
 /* ---- Manual show/hide helpers ---- */
-@media (max-width: 768px) {.hide-on-small {display: none;}}
+@media (max-width: 781px) {.hide-on-small {display: none;}}
 .flex-item-country-icons {flex: 0 0 60px;} /* Used for Photo Album */
 
 /* ============================================================
@@ -535,8 +539,7 @@ body.dark-mode .wp-block-quote {border-inline-start: 3px solid var(--color-3) !i
    ============================================================ */
 
 /* Pullquote frame (all pullquotes: generated, manual, bulleted; light + dark) — single source of truth on the figure. */
-figure.wp-block-pullquote {position: relative; max-width: fit-content; margin-inline: 0; background: var(--color-8); border: 1px solid var(--color-5); border-radius: 25px; padding: 25px 25px 5px;}
-body.dark-mode figure.wp-block-pullquote {background: var(--color-10); border: 1px solid var(--color-4);}
+figure.wp-block-pullquote {position: relative; max-width: fit-content; margin-inline: 0; background: var(--er-card-bg); border: var(--er-card-border); border-radius: var(--er-card-radius); padding: 25px 25px 5px;} /* the card look, light + dark: section 1 */
 .wp-block-pullquote blockquote {border-inline-start: none !important; padding-bottom: 1em;}
 .wp-block-pullquote blockquote p, .wp-block-pullquote blockquote ul, .wp-block-pullquote blockquote li {margin-left: 25px; text-align: left; hyphens: manual; font-family: var(--er-ff-quote); font-style: italic; color: var(--er-green); line-height: var(--er-lh-loose);}
 .wp-block-pullquote blockquote ul, .wp-block-pullquote blockquote li {margin-left: 0;} /* lists: no extra left margin, bullets already indent */
@@ -571,7 +574,7 @@ body.dark-mode figure.wp-block-pullquote {background: var(--color-10); border: 1
 	min-width: 225px !important;
 	margin-left: calc(var(--wp--preset--spacing--medium) * -1);
 	z-index: 20 !important;
-	border-radius: 5px;
+	border-radius: var(--er-radius-sm);
 	box-shadow: var(--wp--preset--shadow--small-light);
 }
 
@@ -584,15 +587,15 @@ body.dark-mode figure.wp-block-pullquote {background: var(--color-10); border: 1
 
 .wp-block-navigation__responsive-container:not(.is-menu-open) :where(.wp-block-navigation__submenu-container) li:first-child {
 	padding-top: var(--wp--preset--spacing--small);
-	border-top-left-radius: 5px;
-	border-top-right-radius: 5px;
+	border-top-left-radius: var(--er-radius-sm);
+	border-top-right-radius: var(--er-radius-sm);
 }
 
 /* Add padding to bottom of drop menu */
 .wp-block-navigation__responsive-container:not(.is-menu-open) :where(.wp-block-navigation__submenu-container) li:last-child {
 	padding-bottom: var(--wp--preset--spacing--small);
-	border-bottom-left-radius: 5px;
-	border-bottom-right-radius: 5px;
+	border-bottom-left-radius: var(--er-radius-sm);
+	border-bottom-right-radius: var(--er-radius-sm);
 }
 
 /* Add margin to sub menu icon */
@@ -663,7 +666,7 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 	width: 100%;
 	font-size: var(--er-fs-md);
 	padding: 15px 60px 15px 15px;
-	border-radius: 5px;
+	border-radius: var(--er-radius-sm);
 }
 
 body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation-item__content {
@@ -700,7 +703,7 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 	top: var(--wp-admin--admin-bar--height, 0px);
 }
 
-/* ---- Bar: fixed, translucent, blurred. Height from --er-header-h (section 1: 120px, 90px ≤1050px); 90px when scrolled
+/* ---- Bar: fixed, translucent, blurred. Height from --er-header-h (section 1: 120px, 90px ≤1079px); 90px when scrolled
    (.er-scrolled, Eric Companion PHP JS). --er-header-h also places the top-level submenus (see "Submenu panel" below). ---- */
 .er-header {
 	position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
@@ -900,8 +903,8 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 
 /* ---- Desktop / overlay breakpoint ----
    Nav is overlayMenu:"always" (hamburger at all widths) so we pick our OWN
-   breakpoint. Above 1050px, restore the inline desktop menu and hide the toggle. */
-@media (min-width: 1051px) {
+   breakpoint. From 1080px, restore the inline desktop menu and hide the toggle. */
+@media (min-width: 1080px) {
 	/* hide the hamburger button */
 	.er-header .wp-block-navigation__responsive-container-open {
 		display: none !important;
@@ -925,7 +928,7 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
    Each copy shows only at its own breakpoint. */
 
 /* Below the overlay breakpoint, hide the LEFT desktop HTML copy so it's not in the bar. */
-@media (max-width: 1050px) {
+@media (max-width: 1079px) {
 	.er-header-left .er-header-icon {
 		display: none;
 	}
@@ -983,7 +986,7 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 .er-hero-section {position: relative; min-height: 320px; display: flex; align-items: flex-end;}
 .er-hero-bg {position: absolute; inset: 0; background-size: cover !important; background-position: center center !important; border-bottom-right-radius: var(--hero-curve); overflow: hidden;}
 .er-hero-inner {position: relative; z-index: 1; width: 100%; padding: 120px 0 40px;}
-@media (max-width: 767px) {
+@media (max-width: 781px) {
 	.er-hero-section {min-height: 240px;}
 	.er-hero-inner {padding: 90px 0 30px;}
 }
@@ -1034,7 +1037,7 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
    and pull the right edge in just enough to stay inside the rounding. The inset is
    viewport-relative because the image's radius is — a fixed length wouldn't track it.
    Narrower and wider screens keep the box clear of the corner, so they're left alone. */
-@media (min-width: 700px) and (max-width: 1440px) {
+@media (min-width: 782px) and (max-width: 1439px) {
 	.er-hero-section.has-background-dim .er-hero-inner {
 		margin-inline: 0;
 		margin-left: var(--hero-x);
@@ -1049,7 +1052,7 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 .er-hero-section.has-background-dim .er-entry-header > :last-child {margin-bottom: 0;}
 
 /* Mobile: drop the description so the box stays compact. */
-@media (max-width: 767px) {
+@media (max-width: 781px) {
 	.er-hidden-sm {display: none;}
 }
 
@@ -1058,11 +1061,11 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
    The 25% sidebar column scrolls with the post, then parks below the fixed
    header so it stays beside the article on long posts. align-self:start is
    REQUIRED — without it the flex column stretches to full height and sticky
-   never engages. Scoped to >1050px (the nav overlay breakpoint) so it only
+   never engages. Scoped to ≥1080px (the nav overlay breakpoint) so it only
    applies when the sidebar sits beside the post, not stacked on mobile.
    ============================================================ */
 
-@media (min-width: 1051px) {
+@media (min-width: 1080px) {
 	.single .wp-block-columns.alignwide > .wp-block-column:last-child {
 		position: sticky;
 		top: calc(var(--er-header-h) + 15px);

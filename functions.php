@@ -153,7 +153,7 @@ function er_theme_mobile_submenus( $block_content ) {
 }
 add_filter( 'render_block_core/navigation', 'er_theme_mobile_submenus' );
 
-// b) Independent open/close inside the overlay (≤ 1050px = overlay breakpoint).
+// b) Independent open/close inside the overlay (≤ 1079px = overlay breakpoint, style.css section 10).
 function er_theme_mobile_submenus_assets() {
 	if ( ! er_theme_nav_rendered() ) {
 		return;
@@ -161,7 +161,7 @@ function er_theme_mobile_submenus_assets() {
 
 	wp_add_inline_style(
 		'eric',
-		'@media (max-width: 1050px) {'
+		'@media (max-width: 1079px) {'
 		. '.er-header .is-menu-open .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container {display: none;}'
 		. '.er-header .is-menu-open .wp-block-navigation-item.er-submenu-open > .wp-block-navigation__submenu-container {display: flex;}'
 		. '}'

@@ -1,7 +1,7 @@
 /* Image
 --------------------------------------------- */
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 599px) {
 	.is-layout-flow .wp-block-image.alignleft,
 	.is-layout-flow .wp-block-image.alignright {
 		float: none;
