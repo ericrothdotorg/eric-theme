@@ -238,6 +238,14 @@ label {
 	/* ---- Label style (uppercase micro-label: meta, filter tabs) ---- */
 	--er-ls-label: 0.02em;
 
+	/* ---- Card look: every card and box (highlight boxes, image cards, Display Posts cards, stat tiles,
+	   quote slides, the accessibility panel …) takes its background, border and corners from here.
+	   Dark mode: section 2. ---- */
+	--er-card-bg:       var(--color-8);
+	--er-card-bg-hover: var(--color-7);
+	--er-card-border:   1px solid var(--color-5);
+	--er-card-radius:   25px;
+
 	/* Wide-block formula: caps at --wp--style--global--wide-size, inset by the --wp--style--root--padding-right gutter (theme.json values).
 	   Used by header inner row, footer column row, footer breadcrumbs. */
 	--er-wide-row: min(var(--wp--style--global--wide-size), calc(100% - 2 * var(--wp--style--root--padding-right, var(--wp--preset--spacing--medium))));
@@ -251,6 +259,10 @@ label {
 body.dark-mode {
 	background: var(--color-6);
 	color: var(--color-5);
+	/* the card look (section 1) in dark mode */
+	--er-card-bg:       var(--color-10);
+	--er-card-bg-hover: var(--color-6);
+	--er-card-border:   1px solid var(--color-4);
 }
 body.dark-mode :is(h1, h2, h3, h4, h5, h6) {
 	color: var(--color-7);
