@@ -94,12 +94,6 @@ textarea {
 		0 0.5px 1px rgba(0, 0, 0, 0.04);
 }
 
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-	outline-color: var(--color-3);
-	outline-offset: 1px;
-}
 
 select {
 	-webkit-appearance: none;
@@ -144,11 +138,11 @@ label {
    ------------------------------------------------------------
     1. TOKENS           palette, a11y vars, list dials, shared row width
     2. DARK CANVAS      body-level dark-mode base
-    3. BASE             links, external-link glyph, html / body, code, figcaptions, generic dark misc
+    3. BASE             focus ring, links, external-link glyph, html / body, code, figcaptions, generic dark misc
     4. LAYOUT           flexbox, page-links, show / hide helpers
     5. EDITORIAL LISTS  single source of truth (beats Part A's list reset + phantom rule)
     6. TABLES           tables — full system (govern once; opt out per-table with a class)
-    7. FORMS            border colour, focus ring, dark mode on Part A's form base
+    7. FORMS            border colour, dark mode on Part A's form base
     8. QUOTE            green Georgia box — quote types [Q1]–[Q4] (map: My Quotes snippet)
     9. PULLQUOTE        green Georgia card — quote types [Q5] [Q6] (map: My Quotes snippet)
     10. HEADER          bar inner row, nav (desktop + mobile overlay), submenus, search
@@ -287,8 +281,11 @@ body .has-primary-color {color: var(--er-link) !important;}
 
 a:where(:link, :visited) {font-weight: bold; color: var(--er-link);}
 a:where(:link:hover, :visited:hover) {color: var(--er-link-hover);}
-a:focus {outline: var(--a11y-focus-width) solid var(--a11y-focus-color); outline-offset: var(--a11y-focus-offset);}
-a:focus:not(:focus-visible) {outline: none;}
+/* Focus ring: the keyboard ring of everything on the site that can be focused (links, buttons, fields,
+   summaries …), set here only. Width, colour, offset: --a11y-focus-* (section 1; the Accessibility
+   widget changes them). Shown for keyboard focus, not for a mouse click. Components and snippets
+   carry no focus ring of their own, only a real exception (e.g. the read-aloud switch on the dark footer). */
+:focus-visible {outline: var(--a11y-focus-width) solid var(--a11y-focus-color); outline-offset: var(--a11y-focus-offset);}
 
 /* External-link indicator: small SVG glyph after the link (the .external-link
    class is added by client-side JS in the "Site Essentials & Cookies" snippet). */
@@ -336,8 +333,6 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 .page-links {padding-bottom: 50px;}
 .page-links a, .page-links .current, .page-links .post-pages-label {border: none; font-size: var(--er-fs-sm);}
 .page-links a:hover {box-shadow: 0 0 0 1px var(--color-1);}
-.page-links a:focus {outline: var(--a11y-focus-width) solid var(--a11y-focus-color); outline-offset: var(--a11y-focus-offset);}
-.page-links a:focus:not(:focus-visible) {outline: none;}
 .page-links .current {border-color: var(--color-1); background: var(--color-1); color: var(--color-8);}
 .post-pages-label {text-transform: uppercase;}
 
@@ -476,8 +471,8 @@ body.dark-mode .wp-block-table tr:hover {background: var(--color-6);}
 /* ============================================================
    7. FORMS
    Builds on Part A's form base (border style/width, radius, padding,
-   font-size, white background, shadow): sets the border colour, focus
-   ring and transition for text fields + select, and the dark mode.
+   font-size, white background, shadow): sets the border colour and
+   transition for text fields + select, and the dark mode (focus ring: section 3).
    Dark mode beside each rule.
    ============================================================ */
 
@@ -486,12 +481,6 @@ body.dark-mode .wp-block-table tr:hover {background: var(--color-6);}
 }
 :is(select, input[type=email], input[type=search], input[type=text], textarea) {
 	border-color: var(--color-5); transition: border 0.2s ease;
-}
-:is(select, input[type=email], input[type=search], input[type=text], textarea):focus {
-	outline: var(--a11y-focus-width) solid var(--a11y-focus-color); outline-offset: var(--a11y-focus-offset);
-}
-:is(select, input[type=email], input[type=search], input[type=text], textarea):focus:not(:focus-visible) {
-	outline: none;
 }
 body.dark-mode :is(select, input[type=email], input[type=search], input[type=text], textarea) {
 	background: var(--color-10); color: var(--color-5); border-color: var(--color-3);
