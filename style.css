@@ -431,7 +431,6 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
    table can deliberately differ from the base:
      .is-custom-borders  -> keep the table's own border settings
      .is-custom-width     -> keep the table's own width / column sizing
-     .align-right / .align-center  -> per-table cell text alignment
    ============================================================ */
 
 /* Width + column behaviour: fill the content column, size columns to content. */
@@ -456,9 +455,6 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 .wp-block-table td,
 .wp-block-table th {padding-block: var(--er-table-pad-base); padding-inline: 1em; font-size: var(--er-fs-body); line-height: var(--er-lh-base); vertical-align: middle;}
 
-/* Per-table opt-out (alignment for cells only; header stays left for scannability). */
-.wp-block-table.align-right td {text-align: right;}
-.wp-block-table.align-center td {text-align: center;}
 /* Per-table opt-in: compact rows (add class "table-compact" in editor). */
 .wp-block-table.table-compact td,
 .wp-block-table.table-compact th {padding-block: var(--er-table-pad-compact);}
