@@ -722,21 +722,25 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 	gap: 1.75rem;
 }
 
-/* ---- Socials / Support: icon + label inline, centred, spaced. Stay blue + bold. ---- */
-.er-header-icon {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.55rem;
+/* ---- Icon links (Socials, Support, 10 Years; parts/header.html): icon + label inline, centred, spaced. Stay blue + bold.
+   1080-1279px: icons only; the label shows as a tooltip on hover and keyboard focus and stays the link's name.
+   Below 1080px the bar hides them: the hamburger overlay has its own copy (Eric Companion PHP 8b). ---- */
+.er-header-links {display: inline-flex; align-items: center; gap: 1.5rem; vertical-align: middle;}
+.er-header-icon-link {display: inline-flex; align-items: center; gap: 0.55rem;}
+.er-header-icon-link > img {display: block; width: 20px; height: 20px;}
+.er-header-icon-link > span {line-height: 1;}
+@media (min-width: 1080px) and (max-width: 1279px) {
+	.er-header-icon-link {position: relative;}
+	.er-header-icon-link > span {
+		position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0;
+		padding: 0.4em 0.6em; white-space: nowrap; font-size: var(--er-fs-sm); color: var(--color-7); /* own colour: not the link's blue or red hover */
+		background: var(--color-10); border: 1px solid var(--color-3); border-radius: var(--er-radius-sm);
+		opacity: 0; pointer-events: none; /* opacity, not visibility: the label stays the link's name for screen readers */
+	}
+	.er-header-icon-link:hover > span,
+	.er-header-icon-link:focus-visible > span {opacity: 1;}
 }
-.er-header-icon img {
-	display: block;
-	width: 20px;
-	height: 20px;
-}
-.er-header-label {
-	line-height: 1;
-}
-.er-socials-support {display: inline-flex; align-items: center; gap: 1.5rem; vertical-align: middle;}
+@media (max-width: 1079px) {.er-header-links {display: none;}}
 
 /* ---- Top bar: links, site title, top-level items ---- */
 /* (a) No underline on any header link, any state (incl. the navigation base's .has-child button:hover). */
@@ -910,31 +914,19 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 		display: block !important;
 		position: static !important;
 	}
-	/* hide the close button + the injected overlay pair on desktop */
+	/* hide the close button + the injected overlay rows on desktop */
 	.er-header .wp-block-navigation__responsive-container-close,
 	.er-header .er-nav-overlay-extra {
 		display: none !important;
 	}
 }
 
-/* ---- Socials/Support, mobile copy ----
-   These live in TWO places:
-   - Desktop: the .er-header-icon HTML anchors in .er-header-left (above, untouched).
-   - Mobile overlay: duplicate .er-nav-icon menu items (menu 158986) ride into the hamburger.
-   Each copy shows only at its own breakpoint. */
-
-/* Below the overlay breakpoint, hide the LEFT desktop HTML copy so it's not in the bar. */
-@media (max-width: 1079px) {
-	.er-header-left .er-header-icon {
-		display: none;
-	}
-}
-
-/* Inside the OPEN overlay: keep Socials + Support together on ONE line (PHP-injected via er_socials_support).
-   Hidden on desktop; the .er-header-left HTML copy serves desktop. */
+/* Inside the OPEN overlay: two rows of icon links below the menu (Eric Companion PHP 8b); a row wraps
+   when the screen is too narrow. Hidden on desktop: there the bar's .er-header-links serve. */
 .er-nav-overlay-extra { display: none; }
 .er-header .wp-block-navigation__responsive-container.is-menu-open .er-nav-overlay-extra {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 1.5rem;
 	padding: 1.5rem 0 0;
 }
