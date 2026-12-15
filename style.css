@@ -557,7 +557,7 @@ figure.wp-block-pullquote {position: relative; max-width: fit-content; margin-in
    (.wp-block-navigation__responsive-container:not(.is-menu-open)) and
    prefixed with .er-header so they reliably out-specify core + the navigation base.
    ------------------------------------------------------------
-   The site logo (.site-logo, used in header and footer) is styled in the Eric
+   The site logo (.er-ring: header, footer, front page) is styled in the Eric
    Companion CSS snippet, not here. The separate octagon-text sidebar mark lives
    there too.
    ============================================================ */
