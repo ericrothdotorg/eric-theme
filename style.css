@@ -557,7 +557,7 @@ figure.wp-block-pullquote {position: relative; max-width: fit-content; margin-in
    (.wp-block-navigation__responsive-container:not(.is-menu-open)) and
    prefixed with .er-header so they reliably out-specify core + the navigation base.
    ------------------------------------------------------------
-   The site logo (.er-ring: header, footer, front page) is styled in the Eric
+   The site logo (.er-site-logo: header, footer, front page) is styled in the Eric
    Companion CSS snippet, not here. The separate octagon-text sidebar mark lives
    there too.
    ============================================================ */
@@ -722,24 +722,12 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 	gap: 1.75rem;
 }
 
-/* ---- Icon links (Socials, Support, 10 Years; parts/header.html): icon + label inline, centred, spaced. Stay blue + bold.
-   1080-1279px: icons only; the label shows as a tooltip on hover and keyboard focus and stays the link's name.
+/* ---- Icon links (Socials, Support; parts/header.html): icon + label inline, centred, spaced. Stay blue + bold.
    Below 1080px the bar hides them: the hamburger overlay has its own copy (Eric Companion PHP 8b). ---- */
 .er-header-links {display: inline-flex; align-items: center; gap: 1.5rem; vertical-align: middle;}
 .er-header-icon-link {display: inline-flex; align-items: center; gap: 0.55rem;}
 .er-header-icon-link > img {display: block; width: 20px; height: 20px;}
 .er-header-icon-link > span {line-height: 1;}
-@media (min-width: 1080px) and (max-width: 1279px) {
-	.er-header-icon-link {position: relative;}
-	.er-header-icon-link > span {
-		position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0;
-		padding: 0.4em 0.6em; white-space: nowrap; font-size: var(--er-fs-sm); color: var(--color-7); /* own colour: not the link's blue or red hover */
-		background: var(--color-10); border: 1px solid var(--color-3); border-radius: var(--er-radius-sm);
-		opacity: 0; pointer-events: none; /* opacity, not visibility: the label stays the link's name for screen readers */
-	}
-	.er-header-icon-link:hover > span,
-	.er-header-icon-link:focus-visible > span {opacity: 1;}
-}
 @media (max-width: 1079px) {.er-header-links {display: none;}}
 
 /* ---- Top bar: links, site title, top-level items ---- */
