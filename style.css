@@ -405,15 +405,6 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 	--wp--preset--spacing--medium: var(--er-para-gap);
 }
 
-/* site-overview Page List: hide functional/non-content pages by URL substring.
-   Matches at any nesting depth (top-level or reassigned children); a stale URL just no-ops. One selector per hidden page below. */
-.wp-block-page-list.site-overview li:has(> a[href*="/berufswelt/"]),
-.wp-block-page-list.site-overview li:has(> a[href*="/dummy/"]),
-.wp-block-page-list.site-overview li:has(> a[href*="/terra-gate/"]),
-.wp-block-page-list.site-overview li:has(> a[href*="/my-pages/"]),
-.wp-block-page-list.site-overview li:has(> a[href*="/ueber-mich/"]),
-.wp-block-page-list.site-overview li:has(> a[href="https://ericroth.org/"]) {display: none;}
-
 /* ============================================================
    6. TABLES
    The theme's only table rules (on top of core's block CSS).
