@@ -17,13 +17,6 @@
   <!-- THIS ENTRY (Eric Companion PHP 7g: Site Journey and Site Reach for this entry) -->
   [er_this_entry place="sidebar"]
 
-  <!-- ERIC ROTH -->
-  <section>
-    <h2 class="widget-title">Eric Roth</h2>
-    [display-posts post_type="page" id="87873" image_size="large" wrapper="div" wrapper_class="display-posts-listing"]
-    [display-posts post_type="page" id="48419, 55867" orderby="post__in" image_size="large" wrapper="div" wrapper_class="display-posts-listing grid"]
-  </section>
-
   <!-- MY BLOG -->
   <section>
     <h2 class="widget-title"><a href="/personal/my-blog/">My Blog</a></h2>
@@ -36,10 +29,12 @@
     </div>
   </section>
 
-  <!-- LATEST -->
+  <!-- MY QUOTES (My Quotes [Q8]: a random quote) -->
   <section>
-    <h2 class="widget-title">Latest</h2>
-    [display-posts post_type="my-interests, post" image_size="large" posts_per_page="3" orderby="date" exclude_current="true" exclude="14581, 179" wrapper="div" wrapper_class="display-posts-listing"]
+    <h2 class="widget-title"><a href="/about-me/my-quotes/">My Quotes</a></h2>
+    <div class="er-card">
+      [quote_random]
+    </div>
   </section>
 
   <!-- MY INTERESTS -->
@@ -52,6 +47,12 @@
       </div>
       <h6 class="wp-block-heading">🡒 <a href="/personal/my-interests/">Discover All</a></h6>
     </div>
+  </section>
+
+  <!-- LATEST -->
+  <section>
+    <h2 class="widget-title">Latest</h2>
+    [display-posts post_type="my-interests, post" image_size="large" posts_per_page="3" orderby="date" exclude_current="true" exclude="14581, 179" wrapper="div" wrapper_class="display-posts-listing"]
   </section>
 
   <!-- SITE ANNIVERSARY -->
