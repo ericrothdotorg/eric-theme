@@ -370,26 +370,28 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
    on all three rules below — otherwise the card meta inherits the editorial
    indent/gap on CPT/page archives but not on the blog (home.html, no
    post-content wrapper), and the two render differently.
+   Likewise the dots of an Eric Slider in content (.eric-slider-dots), which
+   would otherwise sit off-centre by the indent.
    Per-context fine-tuning = a more specific rule that wins, never another base case.
    ------------------------------------------------------------
-   ONE editorial-root union, reused for all three rules. The 0-2-2
-   specificity beats the server-side "phantom" list-spacing rule. Chrome
+   ONE editorial-root union, reused for all three rules. Its specificity
+   beats the server-side "phantom" list-spacing rule. Chrome
    excluded structurally (outside content roots); :not(.wp-block-navigation)
    adds weight without dropping the Page List submenu; :not(.entry-meta)
-   keeps card metas flush in every context.
+   and :not(.eric-slider-dots) keep card metas and slider dots flush in every context.
    ============================================================ */
 
 /* indent — top level of an editorial list */
-:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) {padding-inline-start: var(--er-list-indent);}
+:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) {padding-inline-start: var(--er-list-indent);}
 /* nested levels: each sub-list's bullet starts exactly where its parent item's text starts
    (1.05em = the width an outside bullet takes up left of the text, so it scales with the font). */
-:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) :is(ul, ol) {padding-inline-start: 1.05em;}
+:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) :is(ul, ol) {padding-inline-start: 1.05em;}
 
 /* item rhythm — gap below each item */
-:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) > li {margin-block: 0 var(--er-list-gap);}
+:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) > li {margin-block: 0 var(--er-list-gap);}
 
 /* nested list opening under its parent item gets the same gap above */
-:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta) li :is(ul, ol) {margin-block-start: var(--er-list-gap);}
+:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) li :is(ul, ol) {margin-block-start: var(--er-list-gap);}
 
 /* paragraph → list gap: tighten space above a content list following a paragraph.
    Scoped to editorial roots (UI lists never matched); only the list's top margin
