@@ -9,9 +9,7 @@
   <!-- STATISTICS -->
   <section>
     <h2 class="widget-title">Statistics</h2>
-    <div class="er-card">
-      [post_stats]
-    </div>
+    [post_stats]
   </section>
 
   <!-- THIS ENTRY (Eric Companion PHP 7g: Site Journey and Site Reach for this entry) -->
@@ -20,7 +18,7 @@
   <!-- MY BLOG -->
   <section>
     <h2 class="widget-title"><a href="/personal/my-blog/">My Blog</a></h2>
-    <div class="er-card">
+    <div class="er-stack">
       <div class="er-row">
         [er_cached key="blog-select"][display-posts post_type="post" posts_per_page="-1" order="ASC" orderby="title" wrapper="select"][/er_cached]
         <p class="er-count">( <strong>[total_post]</strong> )</p>
@@ -32,15 +30,13 @@
   <!-- MY QUOTES (My Quotes [Q8]: a random quote) -->
   <section>
     <h2 class="widget-title"><a href="/about-me/my-quotes/">My Quotes</a></h2>
-    <div class="er-card">
-      [quote_random]
-    </div>
+    [quote_random]
   </section>
 
   <!-- MY INTERESTS -->
   <section>
     <h2 class="widget-title"><a href="/personal/my-interests/">My Interests</a></h2>
-    <div class="er-card">
+    <div class="er-stack">
       <div class="er-row">
         [er_cached key="interests-select"][display-posts post_type="my-interests" posts_per_page="-1" order="ASC" orderby="title" wrapper="select"][/er_cached]
         <p class="er-count">( <strong>[total_my_interests]</strong> )</p>
@@ -58,9 +54,7 @@
   <!-- SITE ANNIVERSARY -->
   <section>
     <h2 class="widget-title"><a href="/spotlight/site-anniversary/">Site Anniversary</a></h2>
-    <div class="er-card">
-      <p>What began in 2017 as a domain and two pages grew into a universe of articles, interests, quotes, media and handcrafted code – and survived a near-fatal hack along the way. <a href="/spotlight/site-anniversary/">The whole Story →</a></p>
-    </div>
+    <p>What began in 2017 as a domain and two pages grew into a universe of articles, interests, quotes, media and handcrafted code – and survived a near-fatal hack along the way. <a href="/spotlight/site-anniversary/">The whole Story →</a></p>
   </section>
 
 </div>
