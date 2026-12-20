@@ -143,7 +143,7 @@ label {
     5. EDITORIAL LISTS  single source of truth (beats Part A's list reset + phantom rule)
     6. TABLES           tables — full system (govern once; opt out per-table with a class)
     7. FORMS            border colour, dark mode on Part A's form base
-    8. QUOTE            green Georgia box — quote types [Q1]–[Q4] (map: My Quotes snippet)
+    8. QUOTE            green Georgia box — quote types [Q1]–[Q3] (map: My Quotes snippet)
     9. PULLQUOTE        green Georgia card — quote types [Q5] [Q6] (map: My Quotes snippet)
     10. HEADER          bar inner row, nav (desktop + mobile overlay), submenus, search
     11. HERO            structure, fluid hero box + inner
@@ -498,10 +498,10 @@ body.dark-mode option {
 }
 
 /* ============================================================
-   8. QUOTE  (green Georgia box)  ·  [Q1] [Q2] [Q3] [Q4]
+   8. QUOTE  (green Georgia box)  ·  [Q1] [Q2] [Q3]
    Base look of every core/quote block:
      [Q1] external quote typed in content — this section only
-     [Q2] [quote_text], [Q3] [Q4] [quotes_slider] — this base, plus
+     [Q2] [quote_text], [Q3] [quotes_slider] — this base, plus
           their own rules in the My Quotes snippet (STYLES)
    The only core/quote styling (theme.json has none); the last-child rule
    below also reads the core flow layout (:root :where(.is-layout-flow)).
