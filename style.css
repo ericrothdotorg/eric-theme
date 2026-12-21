@@ -183,7 +183,7 @@ label {
 	--er-link-hover: var(--color-2); /* Link hover: --color-2 on light backgrounds, --color-12 on dark ones */
 
 	/* Text accent colours: light set by default, switched to the dark set in dark contexts (section 3).
-	   For text that should stand out from body text, links and headings. Contrast: table on Site Notes. */
+	   For text that should stand out from body text, links and headings. */
 	--er-orange: #b44e09; /* Font ORANGE */
 	--er-green:  #1a7c4b; /* Font GREEN */
 	--er-purple: #8c4dcb; /* Font PURPLE */
@@ -277,8 +277,7 @@ body.dark-mode :is(h1, h2, h3, h4, h5, h6) {
    ============================================================ */
 
 /* ---- Links + text accents ----
-   Dark contexts switch the link pair to --color-11 / --color-12 and the accents to their dark set
-   (contrast of every colour: the table on Site Notes).
+   Dark contexts switch the link pair to --color-11 / --color-12 and the accents to their dark set.
    :where() keeps everything at 0-0-1, so link colours set on a block in the editor still win;
    :visited is included so visited links keep the context colour. */
 :where(body.dark-mode, footer.wp-block-template-part, #cookie-notice, .er-hero-section.has-background-dim, .er-header, .wp-block-group.er-cover-host) {
