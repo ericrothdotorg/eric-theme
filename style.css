@@ -189,7 +189,7 @@ label {
 	--er-purple: #8c4dcb; /* Font PURPLE */
 
 	/* Header bar height: 120px, 90px up to 1079px (section 10). One value for the bar, its submenus,
-	   the hero's top clearance (section 11), anchor offsets (section 3) and the sticky sidebar (section 12). */
+	   the hero's top clearance (section 11) and anchor offsets (section 3). */
 	--er-header-h: 120px;
 
 	/* Accessibility focus ring */
@@ -1025,18 +1025,16 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 }
 
 /* ============================================================
-   12. STICKY SIDEBAR  (single posts, desktop)
-   The 25% sidebar column scrolls with the post, then parks below the fixed
-   header so it stays beside the article on long posts. align-self:start is
-   REQUIRED — without it the flex column stretches to full height and sticky
-   never engages. Scoped to ≥1080px (the nav overlay breakpoint) so it only
-   applies when the sidebar sits beside the post, not stacked on mobile.
+   12. STICKY SIDEBAR  (posts and interests, where the sidebar shows: from 1440px)
+   The sidebar scrolls with the text, then parks at its bottom until the row ends: it is about three
+   times as tall as the window, so parked at its top the lower part would come too late.
+   align-self: end is REQUIRED: stretched to the row's height the column has no room to move.
    ============================================================ */
 
-@media (min-width: 1080px) {
-	.single .wp-block-columns.alignwide > .wp-block-column:last-child {
+@media (min-width: 1440px) {
+	main > .wp-block-columns > .wp-block-column:nth-child(2) {
 		position: sticky;
-		top: calc(var(--er-header-h) + 15px);
-		align-self: start;
+		bottom: 15px;
+		align-self: end;
 	}
 }
