@@ -139,7 +139,7 @@ label {
     1. TOKENS           palette, a11y vars, list dials, shared row width
     2. DARK CANVAS      body-level dark-mode base
     3. BASE             focus ring, links, external-link glyph, html / body, code, figcaptions, generic dark misc
-    4. LAYOUT           flexbox, page-links, show / hide helpers
+    4. LAYOUT           flexbox, page links, show / hide helpers
     5. EDITORIAL LISTS  single source of truth (beats Part A's list reset + phantom rule)
     6. TABLES           tables — full system (govern once; opt out per-table with a class)
     7. FORMS            border colour, dark mode on Part A's form base
@@ -344,12 +344,10 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 .flex-container {display: flex; align-items: center; flex-flow: row wrap;}
 .flex-container.left-align {justify-content: flex-start;}
 
-/* ---- Page links (paginated posts) ---- */
-.page-links {padding-bottom: 50px;}
-.page-links a, .page-links .current, .page-links .post-pages-label {border: none; font-size: var(--er-fs-sm);}
-.page-links a:hover {box-shadow: 0 0 0 1px var(--color-1);}
-.page-links .current {border-color: var(--color-1); background: var(--color-1); color: var(--color-8);}
-.post-pages-label {text-transform: uppercase;}
+/* ---- Page links (entries split into pages): centred between two lines. The numbers' pill look: Eric Companion CSS B2. ---- */
+.post-nav-links {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 2.5rem; font-size: var(--er-fs-sm);}
+.post-nav-links::before,
+.post-nav-links::after {content: ""; flex: 1; border-top: var(--er-card-border);}
 
 /* ---- Manual show/hide helpers ---- */
 @media (max-width: 781px) {.hide-on-small {display: none;}}
