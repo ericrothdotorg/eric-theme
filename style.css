@@ -345,7 +345,7 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 .flex-container.left-align {justify-content: flex-start;}
 
 /* ---- Page links (entries split into pages): centred between two lines. The numbers' pill look: Eric Companion CSS B2. ---- */
-.post-nav-links {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 2.5rem; font-size: var(--er-fs-sm);}
+.post-nav-links {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 2.5rem;}
 .post-nav-links::before,
 .post-nav-links::after {content: ""; flex: 1; border-top: var(--er-card-border);}
 
