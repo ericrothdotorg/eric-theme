@@ -140,7 +140,7 @@ label {
     2. DARK CANVAS      body-level dark-mode base
     3. BASE             focus ring, links, external-link glyph, html / body, code, figcaptions, generic dark misc
     4. LAYOUT           flexbox, page links, show / hide helpers
-    5. EDITORIAL LISTS  single source of truth (beats Part A's list reset + phantom rule)
+    5. EDITORIAL LISTS  single source of truth
     6. TABLES           tables — full system (govern once; opt out per-table with a class)
     7. FORMS            border colour, dark mode on Part A's form base
     8. QUOTE            green Georgia box — quote types [Q1]–[Q3] (map: My Quotes snippet)
@@ -374,7 +374,7 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
    Per-context fine-tuning = a more specific rule that wins, never another base case.
    ------------------------------------------------------------
    ONE editorial-root union, reused for all three rules. Its specificity
-   beats the server-side "phantom" list-spacing rule. Chrome
+   beats core's block spacing. Chrome
    excluded structurally (outside content roots); :not(.wp-block-navigation)
    adds weight without dropping the Page List submenu; :not(.entry-meta)
    and :not(.eric-slider-dots) keep card metas and slider dots flush in every context.

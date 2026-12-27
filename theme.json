@@ -316,13 +316,6 @@
 			"core/details": {
 				"css": ".wp-block-details summary { font-weight: 600 }"
 			},
-			"core/list-item": {
-				"spacing": {
-					"margin": {
-						"bottom": "var(--wp--preset--spacing--small)"
-					}
-				}
-			},
 			"core/read-more": {
 				"elements": {
 					"link": {
