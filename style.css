@@ -357,10 +357,10 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 
 /* ============================================================
    5. EDITORIAL LISTS — single source of truth (rhythm + indent).
-   Owns every reader-facing list regardless of wrapper: block lists,
-   the Page List block, classic <ul>/<ol> in content, and the My
-   Quotes component. Depends only on CORE WP block classes + the two
-   list dials in section 1. UI lists
+   Owns every reader-facing list: List blocks wherever they sit (also
+   Entry End, below the content), and in content or a quote the Page List
+   block and classic <ul>/<ol>. Depends only on CORE WP block classes +
+   the two list dials in section 1. UI lists
    (nav, breadcrumbs, tag cloud, filter tabs) are never matched: they set
    list-style:none and live in template parts outside content roots.
    EXCEPTION: .entry-meta (er_render_card's meta <ul>) DOES land inside
@@ -373,36 +373,38 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
    would otherwise sit off-centre by the indent.
    Per-context fine-tuning = a more specific rule that wins, never another base case.
    ------------------------------------------------------------
-   ONE editorial-root union, reused for all three rules. Its specificity
+   ONE union (content and quotes, or a List block), reused for all rules. Its specificity
    beats core's block spacing. Chrome
-   excluded structurally (outside content roots); :not(.wp-block-navigation)
+   excluded structurally (no List block, outside content); :not(.wp-block-navigation)
    adds weight without dropping the Page List submenu; :not(.entry-meta)
    and :not(.eric-slider-dots) keep card metas and slider dots flush in every context.
    ============================================================ */
 
 /* indent — top level of an editorial list */
-:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) {padding-inline-start: var(--er-list-indent);}
+:is(:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol), .wp-block-list):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) {padding-inline-start: var(--er-list-indent);}
 /* nested levels: each sub-list's bullet starts exactly where its parent item's text starts
    (1.05em = the width an outside bullet takes up left of the text, so it scales with the font). */
-:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) :is(ul, ol) {padding-inline-start: 1.05em;}
+:is(:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol), .wp-block-list):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) :is(ul, ol) {padding-inline-start: 1.05em;}
 
 /* item rhythm — gap below each item */
-:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) > li {margin-block: 0 var(--er-list-gap);}
+:is(:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol), .wp-block-list):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) > li {margin-block: 0 var(--er-list-gap);}
 
 /* nested list opening under its parent item gets the same gap above */
-:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) li :is(ul, ol) {margin-block-start: var(--er-list-gap);}
+:is(:is(.wp-block-post-content, .wp-block-quote) :is(ul, ol), .wp-block-list):not(.wp-block-navigation):not(.entry-meta):not(.eric-slider-dots) li :is(ul, ol) {margin-block-start: var(--er-list-gap);}
 
 /* paragraph → list gap: tighten space above a content list following a paragraph.
-   Scoped to editorial roots (UI lists never matched); only the list's top margin
+   Same scope as above (UI lists never matched); only the list's top margin
    changes — item rhythm and global block gap untouched. */
-:is(.wp-block-post-content, .wp-block-quote) p + :is(ul, ol):not(.wp-block-navigation) {
+:is(:is(.wp-block-post-content, .wp-block-quote) p + :is(ul, ol), p + .wp-block-list):not(.wp-block-navigation) {
 	margin-block-start: var(--er-para-list-gap);
 }
 
 /* paragraph rhythm: inside every flow container (all content) "medium" = --er-para-gap (1.3rem) instead of 24-32px.
    It sets the gap between blocks (the core flow rule reads medium) AND every other medium spacing inside content
-   (padding, column / group gaps, blocks set to Medium in the editor). Outside content medium keeps its theme.json value. */
-.is-layout-flow {
+   (padding, column / group gaps, blocks set to Medium in the editor). Outside content medium keeps its theme.json value.
+   .is-root-container: the editor's writing area, no flow container when a pattern is edited on its own. */
+.is-layout-flow,
+.is-root-container {
 	--wp--preset--spacing--medium: var(--er-para-gap);
 }
 
