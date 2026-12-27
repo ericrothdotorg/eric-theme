@@ -164,8 +164,8 @@ label {
    Colours with a theme.json palette entry point to it (the hex in the comment is that value);
    the dark-mode colours 6, 10, 11 and 12 have no palette entry and are set here. */
 :root {
-	--color-1:  var(--wp--preset--color--primary); /* #1e73be Link on light BG, Button, Focus Outline, Border Accent */
-	--color-2:  var(--wp--preset--color--primary-alt); /* #c53030 Hover for Link on light BG + Button, Active Filter Tab, Scroll Bar, Error Text */
+	--color-1:  var(--wp--preset--color--primary); /* #1e73be Link on light BG, Button, Current Pill, Focus Outline, Border Accent */
+	--color-2:  var(--wp--preset--color--primary-alt); /* #c53030 Hover for Link on light BG + Button, Scroll Bar, Error Text */
 	--color-3:  var(--wp--preset--color--main); /* #3a4f66 LIGHT Mode Body Text, DARK Mode Element Border I */
 	--color-4:  var(--wp--preset--color--heading); /* #192a3d LIGHT Mode Headings, DARK Mode Element Border II */
 	--color-5:  var(--wp--preset--color--border-light); /* #e1e8ed LIGHT Mode Separator & Border, DARK Mode Body Text */
@@ -235,7 +235,7 @@ label {
 	--er-fw-normal: 400;
 	--er-fw-bold:   700;
 
-	/* ---- Label style (uppercase micro-label: meta, filter tabs) ---- */
+	/* ---- Label style (uppercase micro-label: entry meta, breadcrumbs, timeline) ---- */
 	--er-ls-label: 0.02em;
 
 	/* ---- Small corners: buttons, form fields, menus, code boxes, chips … The value lives in theme.json
