@@ -1036,7 +1036,7 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 @media (min-width: 1440px) {
 	main > .wp-block-columns > .wp-block-column:nth-child(2) {
 		position: sticky;
-		bottom: 15px;
+		bottom: 50px;
 		align-self: end;
 	}
 }
