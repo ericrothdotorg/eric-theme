@@ -399,13 +399,13 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 	margin-block-start: var(--er-para-list-gap);
 }
 
-/* paragraph rhythm: inside every flow container (all content) "medium" = --er-para-gap (1.3rem) instead of 24-32px.
-   It sets the gap between blocks (the core flow rule reads medium) AND every other medium spacing inside content
-   (padding, column / group gaps, blocks set to Medium in the editor). Outside content medium keeps its theme.json value.
+/* paragraph rhythm: inside every flow container (all content) the gap between blocks and columns = --er-para-gap (1.3rem).
+   Outside content it is "medium" (theme.json: settings.custom.blockGap). Only the gap: the editor's step Medium keeps its
+   own value everywhere, so the steps Small, Medium, Large are even.
    .is-root-container: the editor's writing area, no flow container when a pattern is edited on its own. */
 .is-layout-flow,
 .is-root-container {
-	--wp--preset--spacing--medium: var(--er-para-gap);
+	--wp--custom--block-gap: var(--er-para-gap);
 }
 
 /* heading rhythm: h2 - h6 get "small" on top of the block gap. Not the first block of an entry or column, not a title

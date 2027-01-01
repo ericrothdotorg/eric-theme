@@ -70,7 +70,8 @@
 				"none": 1,
 				"snug": 1.2,
 				"body": 1.5
-			}
+			},
+			"blockGap": "var(--wp--preset--spacing--medium)"
 		},
 		"layout": {
 			"contentSize": "1290px",
@@ -471,7 +472,7 @@
 			}
 		},
 		"spacing": {
-			"blockGap": "var(--wp--preset--spacing--medium)",
+			"blockGap": "var(--wp--custom--block-gap)",
 			"padding": {
 				"top": "0",
 				"right": "var(--wp--preset--spacing--medium)",
