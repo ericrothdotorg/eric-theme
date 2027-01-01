@@ -408,6 +408,12 @@ body.dark-mode .wp-block-group.has-border-color {border-color: var(--color-9);}
 	--wp--preset--spacing--medium: var(--er-para-gap);
 }
 
+/* heading rhythm: h2 - h6 get "small" on top of the block gap. Not the first block of an entry or column, not a title
+   directly under another title. Padding, so a space set on a heading in the editor replaces it instead of adding up. */
+:is(.is-layout-flow, .is-root-container) > :not(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6).wp-block-heading {
+	padding-top: var(--wp--preset--spacing--small);
+}
+
 /* ============================================================
    6. TABLES
    The theme's only table rules (on top of core's block CSS).
