@@ -528,19 +528,19 @@ body.dark-mode .wp-block-quote {border-inline-start: 3px solid var(--color-3) !i
    manual, bulleted, light + dark — renders identically from this one place.
    ============================================================ */
 
-/* Pullquote frame (all pullquotes: generated, manual, bulleted; light + dark) — single source of truth on the figure. */
-figure.wp-block-pullquote {position: relative; max-width: fit-content; margin-inline: 0; background: var(--er-card-bg); border: var(--er-card-border); border-radius: var(--er-card-radius); padding: 25px 25px 5px;} /* the card look, light + dark: section 1 */
+/* Pullquote frame (all pullquotes: generated, manual, bulleted; light + dark) — single source of truth on the figure. Not in theme.json: WordPress loads a block's
+   theme.json styles only where the block itself is used, and [Q5] builds its pullquote in PHP. */
+figure.wp-block-pullquote {position: relative; max-width: fit-content; margin-inline: 0; background: var(--er-card-bg); border: var(--er-card-border); border-radius: var(--er-card-radius); padding: 25px 25px 5px; font-weight: 500;} /* the card look, light + dark: section 1 */
 .wp-block-pullquote blockquote {border-inline-start: none !important; padding-bottom: 1em;}
-.wp-block-pullquote blockquote p, .wp-block-pullquote blockquote ul, .wp-block-pullquote blockquote li {margin-left: 25px; text-align: left; hyphens: manual; font-family: var(--er-ff-quote); font-style: italic; color: var(--er-green); line-height: var(--er-lh-loose);}
+.wp-block-pullquote blockquote p, .wp-block-pullquote blockquote ul, .wp-block-pullquote blockquote li {margin-left: 25px; text-align: left; hyphens: manual; font-family: var(--er-ff-quote); font-style: italic; color: var(--er-green); font-size: var(--er-fs-lg); line-height: var(--er-lh-loose);}
 .wp-block-pullquote blockquote ul, .wp-block-pullquote blockquote li {margin-left: 0;} /* lists: no extra left margin, bullets already indent */
-.wp-block-pullquote blockquote p, .wp-block-pullquote blockquote ul, .wp-block-pullquote blockquote li {font-size: var(--er-fs-lg);} /* core/pullquote size = large, pinned here on purpose */
-.wp-block-pullquote blockquote cite {display: block; text-align: right; margin-top: 0.75em; margin-right: 25px; font-family: var(--er-ff-cite); font-size: var(--er-fs-body); font-style: normal;}
+.wp-block-pullquote blockquote cite {display: block; text-align: right; margin-top: 0.75em; margin-right: 25px; font-family: var(--er-ff-cite); font-size: var(--er-fs-body); font-style: normal; color: var(--color-9);}
 
 /* ============================================================
    10. HEADER  (non-critical layout)
    The nav system below targets the core navigation block markup
    (.wp-block-navigation__*, .is-menu-open, submenu containers). It starts with
-   the navigation base (formerly assets/styles/core-navigation.css), then the
+   the navigation base, then the
    site's own header rules, which build on and override that base.
    The mobile-overlay submenu behaviour (per-submenu open/close) is in
    functions.php §7, together with its CSS and JS.
@@ -928,12 +928,12 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 	bottom: auto;
 	background-color: var(--color-10) !important;
 }
-/* Some WP builds paint the modal bg on the inner content wrapper too. */
+/* Some WP builds paint the modal bg on the inner content wrapper too; gap 0: the links' padding below sets the rhythm. */
 .er-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
 	background-color: var(--color-10) !important;
+	gap: 0;
 }
 /* Mobile menu: consistent vertical rhythm, open or closed */
-.er-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {gap: 0;}
 .er-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation-item__content,
 .er-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation-item__content {padding-top: 10px; padding-bottom: 10px;}
 
