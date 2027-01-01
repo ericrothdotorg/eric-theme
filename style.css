@@ -518,7 +518,8 @@ body.dark-mode option {
    [Q2]–[Q5] additions -> My Quotes snippet. Type map: top of that snippet.
    ============================================================ */
 
-.wp-block-quote {position: relative; width: 85%; max-width: fit-content; margin: 35px auto 70px; padding: 0 25px; border-inline-start: 3px solid var(--color-5) !important; border-right: 3px solid var(--color-5) !important; border-radius: 10px; font-size: var(--er-fs-lg); font-weight: 500;}
+/* margin below: 25px for the cite, which hangs under the box, plus the normal block gap */
+.wp-block-quote {position: relative; width: 85%; max-width: fit-content; margin: 35px auto calc(25px + var(--er-para-gap)); padding: 0 25px; border-inline-start: 3px solid var(--color-5) !important; border-right: 3px solid var(--color-5) !important; border-radius: 10px; font-size: var(--er-fs-lg); font-weight: 500;}
 .wp-block-quote p, .wp-block-quote ul, .wp-block-quote li {text-align: justify; hyphens: manual; font-family: var(--er-ff-quote); font-style: italic; color: var(--er-green); line-height: var(--er-lh-loose); font-size: var(--er-fs-quote);}
 .wp-block-quote cite {position: absolute; top: calc(100% - 1.25em); right: 30px; font-family: var(--er-ff-cite); font-size: var(--er-fs-sm); font-style: normal; color: var(--color-9);}
 :root :where(.is-layout-flow) > :last-child.wp-block-quote {margin-block-end: 25px;}
